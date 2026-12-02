@@ -1,12 +1,12 @@
 /**
- * @license Angular v22.4.0-next.0+sha-9f81786
+ * @license Angular v22.4.0-next.0+sha-dabd314
  * (c) 2010-2026 Google LLC. https://angular.dev/
  * License: MIT
  */
 
 import { HTTP_ROOT_INTERCEPTOR_FNS, HttpResponse, HttpHeaders, HttpErrorResponse, HttpEventType, HttpClient, HttpParams, HttpRequest } from './_module-chunk.mjs';
 export { FetchBackend, HTTP_INTERCEPTORS, HttpBackend, HttpClientJsonpModule, HttpClientModule, HttpClientXsrfModule, HttpContext, HttpContextToken, HttpFeatureKind, HttpHandler, HttpHeaderResponse, HttpResponseBase, HttpStatusCode, HttpUrlEncodingCodec, HttpXhrBackend, HttpXsrfTokenExtractor, JsonpClientBackend, JsonpInterceptor, provideHttpClient, withFetch, withInterceptors, withInterceptorsFromDi, withJsonpSupport, withNoXsrfProtection, withRequestsMadeViaParent, withXhr, withXsrfConfiguration, HTTP_FETCH_MAX_RESPONSE_SIZE as ɵHTTP_FETCH_MAX_RESPONSE_SIZE, HttpInterceptorHandler as ɵHttpInterceptingHandler, REQUESTS_CONTRIBUTE_TO_STABILITY as ɵREQUESTS_CONTRIBUTE_TO_STABILITY } from './_module-chunk.mjs';
-import { InjectionToken, APP_BOOTSTRAP_LISTENER, ɵperformanceMarkFeature as _performanceMarkFeature, inject, ApplicationRef, TransferState, ɵRuntimeError as _RuntimeError, makeStateKey, ɵtruncateMiddle as _truncateMiddle, ɵformatRuntimeError as _formatRuntimeError, assertInInjectionContext, Injector, signal, ɵResourceImpl as _ResourceImpl, linkedSignal, computed, ɵencapsulateResourceError as _encapsulateResourceError } from '@angular/core';
+import { InjectionToken, APP_BOOTSTRAP_LISTENER, ɵperformanceMarkFeature as _performanceMarkFeature, TransferState, inject, ApplicationRef, ɵRuntimeError as _RuntimeError, makeStateKey, ɵtruncateMiddle as _truncateMiddle, ɵformatRuntimeError as _formatRuntimeError, assertInInjectionContext, Injector, signal, ɵResourceImpl as _ResourceImpl, linkedSignal, computed, ɵencapsulateResourceError as _encapsulateResourceError } from '@angular/core';
 import { of } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import './_xhr-chunk.mjs';
@@ -222,7 +222,10 @@ function withHttpTransferCache(cacheOptions) {
       return {
         isCacheActive: true,
         ...cacheOptions,
-        readCache: retrieveStateFromCache
+        readCache: retrieveStateFromCache,
+        getTransferState: injector => injector.get(TransferState, null, {
+          optional: true
+        })
       };
     }
   }, {
@@ -367,9 +370,7 @@ function makeHttpResourceFn(responseType) {
     const cacheOptions = injector.get(CACHE_OPTIONS, null, {
       optional: true
     });
-    const transferState = injector.get(TransferState, null, {
-      optional: true
-    });
+    const transferState = cacheOptions?.getTransferState(injector) ?? null;
     const originMap = injector.get(HTTP_TRANSFER_CACHE_ORIGIN_MAP, null, {
       optional: true
     });
