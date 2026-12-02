@@ -1,6 +1,6 @@
 {
   "name": "@angular/common",
-  "version": "22.3.2+sha-481e7dc",
+  "version": "22.3.2+sha-89ac37b",
   "description": "Angular - commonly needed directives and services",
   "author": "angular",
   "license": "MIT",
@@ -44,7 +44,7 @@
     }
   },
   "peerDependencies": {
-    "@angular/core": "22.3.2+sha-481e7dc",
+    "@angular/core": "22.3.2+sha-89ac37b",
     "rxjs": "^6.5.3 || ^7.4.0"
   },
   "repository": {
