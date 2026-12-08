@@ -1,5 +1,5 @@
 /**
- * @license Angular v22.3.2+sha-9bbe319
+ * @license Angular v22.3.2+sha-dd7b0bb
  * (c) 2010-2026 Google LLC. https://angular.dev/
  * License: MIT
  */
@@ -59,12 +59,14 @@ class NavigationAdapterForLocation extends Location {
     this._urlChangeListeners.push(fn);
     return () => {
       const fnIndex = this._urlChangeListeners.indexOf(fn);
-      this._urlChangeListeners.splice(fnIndex, 1);
+      if (fnIndex > -1) {
+        this._urlChangeListeners.splice(fnIndex, 1);
+      }
     };
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2+sha-9bbe319",
+    version: "22.3.2+sha-dd7b0bb",
     ngImport: i0,
     type: NavigationAdapterForLocation,
     deps: [],
@@ -72,14 +74,14 @@ class NavigationAdapterForLocation extends Location {
   });
   static ɵprov = i0.ɵɵngDeclareInjectable({
     minVersion: "12.0.0",
-    version: "22.3.2+sha-9bbe319",
+    version: "22.3.2+sha-dd7b0bb",
     ngImport: i0,
     type: NavigationAdapterForLocation
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2+sha-9bbe319",
+  version: "22.3.2+sha-dd7b0bb",
   ngImport: i0,
   type: NavigationAdapterForLocation,
   decorators: [{
@@ -101,7 +103,7 @@ function isPlatformServer(platformId) {
   return platformId === PLATFORM_SERVER_ID;
 }
 
-const VERSION = /* @__PURE__ */new Version('22.3.2+sha-9bbe319');
+const VERSION = /* @__PURE__ */new Version('22.3.2+sha-dd7b0bb');
 
 class ViewportScroller {
   static ɵprov =
@@ -543,7 +545,7 @@ class LCPImageObserver {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2+sha-9bbe319",
+    version: "22.3.2+sha-dd7b0bb",
     ngImport: i0,
     type: LCPImageObserver,
     deps: [],
@@ -551,14 +553,14 @@ class LCPImageObserver {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.3.2+sha-9bbe319",
+    version: "22.3.2+sha-dd7b0bb",
     ngImport: i0,
     type: LCPImageObserver
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2+sha-9bbe319",
+  version: "22.3.2+sha-dd7b0bb",
   ngImport: i0,
   type: LCPImageObserver,
   decorators: [{
@@ -626,7 +628,7 @@ class PreconnectLinkChecker {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2+sha-9bbe319",
+    version: "22.3.2+sha-dd7b0bb",
     ngImport: i0,
     type: PreconnectLinkChecker,
     deps: [],
@@ -634,14 +636,14 @@ class PreconnectLinkChecker {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.3.2+sha-9bbe319",
+    version: "22.3.2+sha-dd7b0bb",
     ngImport: i0,
     type: PreconnectLinkChecker
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2+sha-9bbe319",
+  version: "22.3.2+sha-dd7b0bb",
   ngImport: i0,
   type: PreconnectLinkChecker,
   decorators: [{
@@ -692,7 +694,7 @@ class PreloadLinkCreator {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2+sha-9bbe319",
+    version: "22.3.2+sha-dd7b0bb",
     ngImport: i0,
     type: PreloadLinkCreator,
     deps: [],
@@ -700,14 +702,14 @@ class PreloadLinkCreator {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.3.2+sha-9bbe319",
+    version: "22.3.2+sha-dd7b0bb",
     ngImport: i0,
     type: PreloadLinkCreator
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2+sha-9bbe319",
+  version: "22.3.2+sha-dd7b0bb",
   ngImport: i0,
   type: PreloadLinkCreator,
   decorators: [{
@@ -1024,7 +1026,7 @@ class NgOptimizedImage {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.2+sha-9bbe319",
+    version: "22.3.2+sha-dd7b0bb",
     ngImport: i0,
     type: NgOptimizedImage,
     deps: [],
@@ -1032,7 +1034,7 @@ class NgOptimizedImage {
   });
   static ɵdir = i0.ɵɵngDeclareDirective({
     minVersion: "16.1.0",
-    version: "22.3.2+sha-9bbe319",
+    version: "22.3.2+sha-dd7b0bb",
     type: NgOptimizedImage,
     isStandalone: true,
     selector: "img[ngSrc]",
@@ -1072,7 +1074,7 @@ class NgOptimizedImage {
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.2+sha-9bbe319",
+  version: "22.3.2+sha-dd7b0bb",
   ngImport: i0,
   type: NgOptimizedImage,
   decorators: [{
