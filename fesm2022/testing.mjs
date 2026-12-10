@@ -1,5 +1,5 @@
 /**
- * @license Angular v22.3.3+sha-a0a21f6
+ * @license Angular v22.3.3+sha-6757962
  * (c) 2010-2026 Google LLC. https://angular.dev/
  * License: MIT
  */
@@ -202,7 +202,7 @@ class MockPlatformLocation {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.3+sha-a0a21f6",
+    version: "22.3.3+sha-6757962",
     ngImport: i0,
     type: MockPlatformLocation,
     deps: [{
@@ -213,14 +213,14 @@ class MockPlatformLocation {
   });
   static ɵprov = i0.ɵɵngDeclareInjectable({
     minVersion: "12.0.0",
-    version: "22.3.3+sha-a0a21f6",
+    version: "22.3.3+sha-6757962",
     ngImport: i0,
     type: MockPlatformLocation
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.3+sha-a0a21f6",
+  version: "22.3.3+sha-6757962",
   ngImport: i0,
   type: MockPlatformLocation,
   decorators: [{
@@ -300,7 +300,7 @@ class FakeNavigationPlatformLocation {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.3+sha-a0a21f6",
+    version: "22.3.3+sha-6757962",
     ngImport: i0,
     type: FakeNavigationPlatformLocation,
     deps: [],
@@ -308,14 +308,14 @@ class FakeNavigationPlatformLocation {
   });
   static ɵprov = i0.ɵɵngDeclareInjectable({
     minVersion: "12.0.0",
-    version: "22.3.3+sha-a0a21f6",
+    version: "22.3.3+sha-6757962",
     ngImport: i0,
     type: FakeNavigationPlatformLocation
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.3+sha-a0a21f6",
+  version: "22.3.3+sha-6757962",
   ngImport: i0,
   type: FakeNavigationPlatformLocation,
   decorators: [{
@@ -503,7 +503,7 @@ class SpyLocation {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.3+sha-a0a21f6",
+    version: "22.3.3+sha-6757962",
     ngImport: i0,
     type: SpyLocation,
     deps: [],
@@ -511,14 +511,14 @@ class SpyLocation {
   });
   static ɵprov = i0.ɵɵngDeclareInjectable({
     minVersion: "12.0.0",
-    version: "22.3.3+sha-a0a21f6",
+    version: "22.3.3+sha-6757962",
     ngImport: i0,
     type: SpyLocation
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.3+sha-a0a21f6",
+  version: "22.3.3+sha-6757962",
   ngImport: i0,
   type: SpyLocation,
   decorators: [{
@@ -599,7 +599,7 @@ class MockLocationStrategy extends LocationStrategy {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.3+sha-a0a21f6",
+    version: "22.3.3+sha-6757962",
     ngImport: i0,
     type: MockLocationStrategy,
     deps: [],
@@ -607,14 +607,14 @@ class MockLocationStrategy extends LocationStrategy {
   });
   static ɵprov = i0.ɵɵngDeclareInjectable({
     minVersion: "12.0.0",
-    version: "22.3.3+sha-a0a21f6",
+    version: "22.3.3+sha-6757962",
     ngImport: i0,
     type: MockLocationStrategy
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.3+sha-a0a21f6",
+  version: "22.3.3+sha-6757962",
   ngImport: i0,
   type: MockLocationStrategy,
   decorators: [{
