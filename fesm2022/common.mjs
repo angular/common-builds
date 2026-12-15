@@ -1,5 +1,5 @@
 /**
- * @license Angular v22.4.0-next.1+sha-1a800c2
+ * @license Angular v22.4.0-next.1+sha-1a4fcb9
  * (c) 2010-2026 Google LLC. https://angular.dev/
  * License: MIT
  */
@@ -66,7 +66,7 @@ class NavigationAdapterForLocation extends Location {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.4.0-next.1+sha-1a800c2",
+    version: "22.4.0-next.1+sha-1a4fcb9",
     ngImport: i0,
     type: NavigationAdapterForLocation,
     deps: [],
@@ -74,14 +74,14 @@ class NavigationAdapterForLocation extends Location {
   });
   static ɵprov = i0.ɵɵngDeclareInjectable({
     minVersion: "12.0.0",
-    version: "22.4.0-next.1+sha-1a800c2",
+    version: "22.4.0-next.1+sha-1a4fcb9",
     ngImport: i0,
     type: NavigationAdapterForLocation
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.4.0-next.1+sha-1a800c2",
+  version: "22.4.0-next.1+sha-1a4fcb9",
   ngImport: i0,
   type: NavigationAdapterForLocation,
   decorators: [{
@@ -103,7 +103,7 @@ function isPlatformServer(platformId) {
   return platformId === PLATFORM_SERVER_ID;
 }
 
-const VERSION = /* @__PURE__ */new Version('22.4.0-next.1+sha-1a800c2');
+const VERSION = /* @__PURE__ */new Version('22.4.0-next.1+sha-1a4fcb9');
 
 class ViewportScroller {
   static ɵprov =
@@ -545,7 +545,7 @@ class LCPImageObserver {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.4.0-next.1+sha-1a800c2",
+    version: "22.4.0-next.1+sha-1a4fcb9",
     ngImport: i0,
     type: LCPImageObserver,
     deps: [],
@@ -553,14 +553,14 @@ class LCPImageObserver {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.4.0-next.1+sha-1a800c2",
+    version: "22.4.0-next.1+sha-1a4fcb9",
     ngImport: i0,
     type: LCPImageObserver
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.4.0-next.1+sha-1a800c2",
+  version: "22.4.0-next.1+sha-1a4fcb9",
   ngImport: i0,
   type: LCPImageObserver,
   decorators: [{
@@ -628,7 +628,7 @@ class PreconnectLinkChecker {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.4.0-next.1+sha-1a800c2",
+    version: "22.4.0-next.1+sha-1a4fcb9",
     ngImport: i0,
     type: PreconnectLinkChecker,
     deps: [],
@@ -636,14 +636,14 @@ class PreconnectLinkChecker {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.4.0-next.1+sha-1a800c2",
+    version: "22.4.0-next.1+sha-1a4fcb9",
     ngImport: i0,
     type: PreconnectLinkChecker
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.4.0-next.1+sha-1a800c2",
+  version: "22.4.0-next.1+sha-1a4fcb9",
   ngImport: i0,
   type: PreconnectLinkChecker,
   decorators: [{
@@ -694,7 +694,7 @@ class PreloadLinkCreator {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.4.0-next.1+sha-1a800c2",
+    version: "22.4.0-next.1+sha-1a4fcb9",
     ngImport: i0,
     type: PreloadLinkCreator,
     deps: [],
@@ -702,14 +702,14 @@ class PreloadLinkCreator {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.4.0-next.1+sha-1a800c2",
+    version: "22.4.0-next.1+sha-1a4fcb9",
     ngImport: i0,
     type: PreloadLinkCreator
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.4.0-next.1+sha-1a800c2",
+  version: "22.4.0-next.1+sha-1a4fcb9",
   ngImport: i0,
   type: PreloadLinkCreator,
   decorators: [{
@@ -773,9 +773,6 @@ class NgOptimizedImage {
         }
       });
     }
-    this.destroyRef.onDestroy(() => {
-      this.renderer.removeAttribute(this.imgElement, 'loading');
-    });
   }
   ngOnInit() {
     _performanceMarkFeature('NgOptimizedImage');
@@ -842,19 +839,30 @@ class NgOptimizedImage {
     const rewrittenSrcset = this.updateSrcAndSrcset();
     if (this.sizes) {
       if (this.getLoadingBehavior() === 'lazy') {
-        this.setHostAttribute('sizes', 'auto, ' + this.sizes);
+        this.setAutoSizes(this.sizes);
       } else {
         this.setHostAttribute('sizes', this.sizes);
       }
     } else {
       if (this.ngSrcset && VALID_WIDTH_DESCRIPTOR_SRCSET.test(this.ngSrcset) && this.getLoadingBehavior() === 'lazy') {
-        this.setHostAttribute('sizes', 'auto, 100vw');
+        this.setAutoSizes('100vw');
       }
     }
     if (typeof ngServerMode !== 'undefined' && ngServerMode && this.priority) {
       const preloadLinkCreator = this.injector.get(PreloadLinkCreator);
       preloadLinkCreator.createPreloadLinkTag(this.renderer, this.getRewrittenSrc(), rewrittenSrcset, this.sizes, this.imgElement.getAttribute('crossorigin'));
     }
+  }
+  setAutoSizes(sizes) {
+    this.setHostAttribute('sizes', 'auto, ' + sizes);
+    if (typeof ngServerMode !== 'undefined' && ngServerMode) {
+      return;
+    }
+    this.destroyRef.onDestroy(() => {
+      if (isImageLoaded(this.imgElement)) {
+        this.renderer.removeAttribute(this.imgElement, 'loading');
+      }
+    });
   }
   ngOnChanges(changes) {
     if (ngDevMode) {
@@ -1026,7 +1034,7 @@ class NgOptimizedImage {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.4.0-next.1+sha-1a800c2",
+    version: "22.4.0-next.1+sha-1a4fcb9",
     ngImport: i0,
     type: NgOptimizedImage,
     deps: [],
@@ -1034,7 +1042,7 @@ class NgOptimizedImage {
   });
   static ɵdir = i0.ɵɵngDeclareDirective({
     minVersion: "16.1.0",
-    version: "22.4.0-next.1+sha-1a800c2",
+    version: "22.4.0-next.1+sha-1a4fcb9",
     type: NgOptimizedImage,
     isStandalone: true,
     selector: "img[ngSrc]",
@@ -1074,7 +1082,7 @@ class NgOptimizedImage {
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.4.0-next.1+sha-1a800c2",
+  version: "22.4.0-next.1+sha-1a4fcb9",
   ngImport: i0,
   type: NgOptimizedImage,
   decorators: [{
@@ -1426,8 +1434,11 @@ function assertPlaceholderDimensions(dir, imgElement) {
     console.warn(_formatRuntimeError(2967, `${imgDirectiveDetails(dir.ngSrc)} it uses a placeholder image, but at least one ` + `of the dimensions attribute (height or width) exceeds the limit of ${PLACEHOLDER_DIMENSION_LIMIT}px. ` + `To fix this, use a smaller image as a placeholder.`));
   }
 }
+function isImageLoaded(img) {
+  return img.complete && !!img.naturalWidth;
+}
 function callOnLoadIfImageIsLoaded(img, callback) {
-  if (img.complete && img.naturalWidth) {
+  if (isImageLoaded(img)) {
     callback();
   }
 }
