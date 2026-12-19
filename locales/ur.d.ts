@@ -5,13 +5,5 @@
  * Use of this source code is governed by an MIT-style license that can be
  * found in the LICENSE file at https://angular.dev/license
  */
-declare function plural(val: number): number;
-declare const _default: (string | number | number[] | string[][] | (string | undefined)[] | typeof plural | {
-    BYN: (string | undefined)[];
-    JPY: string[];
-    PHP: (string | undefined)[];
-    PKR: string[];
-    THB: string[];
-    TWD: string[];
-} | undefined)[];
-export default _default;
+declare const locale: any[];
+export default locale;

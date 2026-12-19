@@ -7,5 +7,6 @@
  */
 // THIS CODE IS GENERATED - DO NOT MODIFY.
 const u = undefined;
-export default [[["tengah malam", "tengah hari", "pagi", "siang", "sore", "malam"], u, u], u, ["00:00", "12:00", ["00:00", "10:00"], ["10:00", "15:00"], ["15:00", "18:00"], ["18:00", "24:00"]]];
+const localeExtra = [[["tengah malam", "tengah hari", "pagi", "siang", "sore", "malam"], u, u], u, ["00:00", "12:00", ["00:00", "10:00"], ["10:00", "15:00"], ["15:00", "18:00"], ["18:00", "24:00"]]];
+export default localeExtra;
 //# sourceMappingURL=id.js.map

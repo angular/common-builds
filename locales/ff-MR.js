@@ -18,7 +18,7 @@ function plural(n) {
         return 1;
     return 5;
 }
-export default [
+const locale = [
     'ff-MR',
     [['subaka', 'kikiiɗe'], u, u],
     u,
@@ -61,4 +61,5 @@ export default [
     { 'JPY': ['JP¥', '¥'], 'MRU': ['UM'], 'USD': ['US$', '$'] },
     plural,
 ];
+export default locale;
 //# sourceMappingURL=ff-MR.js.map

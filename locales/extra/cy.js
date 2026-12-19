@@ -7,5 +7,6 @@
  */
 // THIS CODE IS GENERATED - DO NOT MODIFY.
 const u = undefined;
-export default [[["canol nos", "canol dydd", "yn y bore", "yn y prynhawn", "min nos"], ["canol nos", "canol dydd", "y bore", "y prynhawn", "yr hwyr"], u], [["canol nos", "canol dydd", "bore", "prynhawn", "min nos"], ["canol nos", "canol dydd", "bore", "prynhawn", "yr hwyr"], ["canol nos", "canol dydd", "y bore", "y prynhawn", "yr hwyr"]], ["00:00", "12:00", ["00:00", "12:00"], ["12:00", "18:00"], ["18:00", "24:00"]]];
+const localeExtra = [[["canol nos", "canol dydd", "yn y bore", "yn y prynhawn", "min nos"], ["canol nos", "canol dydd", "y bore", "y prynhawn", "yr hwyr"], u], [["canol nos", "canol dydd", "bore", "prynhawn", "min nos"], ["canol nos", "canol dydd", "bore", "prynhawn", "yr hwyr"], ["canol nos", "canol dydd", "y bore", "y prynhawn", "yr hwyr"]], ["00:00", "12:00", ["00:00", "12:00"], ["12:00", "18:00"], ["18:00", "24:00"]]];
+export default localeExtra;
 //# sourceMappingURL=cy.js.map

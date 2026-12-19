@@ -7,5 +7,6 @@
  */
 // THIS CODE IS GENERATED - DO NOT MODIFY.
 const u = undefined;
-export default [[["pagi", "pagi", "tengah hari", "petang", "malam"], u, ["tengah malam", "pagi", "tengah hari", "petang", "malam"]], [["pagi", "pagi", "tengah hari", "petang", "malam"], ["tengah malam", "pagi", "tengah hari", "petang", "malam"], u], [["00:00", "01:00"], ["01:00", "12:00"], ["12:00", "14:00"], ["14:00", "19:00"], ["19:00", "24:00"]]];
+const localeExtra = [[["pagi", "pagi", "tengah hari", "petang", "malam"], u, ["tengah malam", "pagi", "tengah hari", "petang", "malam"]], [["pagi", "pagi", "tengah hari", "petang", "malam"], ["tengah malam", "pagi", "tengah hari", "petang", "malam"], u], [["00:00", "01:00"], ["01:00", "12:00"], ["12:00", "14:00"], ["14:00", "19:00"], ["19:00", "24:00"]]];
+export default localeExtra;
 //# sourceMappingURL=ms-ID.js.map

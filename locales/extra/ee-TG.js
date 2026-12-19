@@ -7,5 +7,6 @@
  */
 // THIS CODE IS GENERATED - DO NOT MODIFY.
 const u = undefined;
-export default [[["fɔŋli", "ŋdi", "ŋdɔ", "ɣetrɔ", "fiẽ", "zã"], u, u], u, [["04:00", "05:00"], ["05:00", "12:00"], ["12:00", "14:00"], ["14:00", "18:00"], ["18:00", "21:00"], ["21:00", "04:00"]]];
+const localeExtra = [[["fɔŋli", "ŋdi", "ŋdɔ", "ɣetrɔ", "fiẽ", "zã"], u, u], u, [["04:00", "05:00"], ["05:00", "12:00"], ["12:00", "14:00"], ["14:00", "18:00"], ["18:00", "21:00"], ["21:00", "04:00"]]];
+export default localeExtra;
 //# sourceMappingURL=ee-TG.js.map

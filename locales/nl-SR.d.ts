@@ -5,22 +5,5 @@
  * Use of this source code is governed by an MIT-style license that can be
  * found in the LICENSE file at https://angular.dev/license
  */
-declare function plural(val: number): number;
-declare const _default: (string | number | number[] | string[][] | (string | undefined)[] | typeof plural | {
-    AUD: string[];
-    BYN: (string | undefined)[];
-    CAD: string[];
-    FJD: string[];
-    JPY: string[];
-    PHP: (string | undefined)[];
-    RUR: (string | undefined)[];
-    SBD: string[];
-    SRD: string[];
-    THB: string[];
-    TWD: string[];
-    USD: string[];
-    XCG: string[];
-    XPF: never[];
-    XXX: never[];
-} | undefined)[];
-export default _default;
+declare const locale: any[];
+export default locale;

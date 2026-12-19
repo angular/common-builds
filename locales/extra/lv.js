@@ -7,5 +7,6 @@
  */
 // THIS CODE IS GENERATED - DO NOT MODIFY.
 const u = undefined;
-export default [[["pusnaktī", "pusd.", "no rīta", "pēcpusd.", "vakarā", "naktī"], u, ["pusnaktī", "pusdienlaikā", "no rīta", "pēcpusdienā", "vakarā", "naktī"]], [["pusnakts", "pusd.", "rīts", "pēcpusd.", "vakars", "nakts"], u, ["pusnakts", "pusdienlaiks", "rīts", "pēcpusdiena", "vakars", "nakts"]], ["00:00", "12:00", ["06:00", "12:00"], ["12:00", "18:00"], ["18:00", "23:00"], ["23:00", "06:00"]]];
+const localeExtra = [[["pusnaktī", "pusd.", "no rīta", "pēcpusd.", "vakarā", "naktī"], u, ["pusnaktī", "pusdienlaikā", "no rīta", "pēcpusdienā", "vakarā", "naktī"]], [["pusnakts", "pusd.", "rīts", "pēcpusd.", "vakars", "nakts"], u, ["pusnakts", "pusdienlaiks", "rīts", "pēcpusdiena", "vakars", "nakts"]], ["00:00", "12:00", ["06:00", "12:00"], ["12:00", "18:00"], ["18:00", "23:00"], ["23:00", "06:00"]]];
+export default localeExtra;
 //# sourceMappingURL=lv.js.map

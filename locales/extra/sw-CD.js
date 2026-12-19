@@ -7,5 +7,6 @@
  */
 // THIS CODE IS GENERATED - DO NOT MODIFY.
 const u = undefined;
-export default [[["usiku", "mchana", "alfajiri", "asubuhi", "mchana", "jioni", "usiku"], ["saa sita za usiku", "adhuhuri", "alfajiri", "asubuhi", "mchana", "jioni", "usiku"], ["saa sita za usiku", "saa sita za mchana", "alfajiri", "asubuhi", "mchana", "jioni", "usiku"]], [["saa sita za usiku", "saa sita za mchana", "alfajiri", "asubuhi", "mchana", "jioni", "usiku"], ["saa sita za usiku", "adhuhuri", "alfajiri", "asubuhi", "alasiri", "jioni", "usiku"], ["saa sita za usiku", "saa sita za mchana", "alfajiri", "asubuhi", "mchana", "jioni", "usiku"]], ["00:00", "12:00", ["04:00", "07:00"], ["07:00", "12:00"], ["12:00", "16:00"], ["16:00", "19:00"], ["19:00", "04:00"]]];
+const localeExtra = [[["usiku", "mchana", "alfajiri", "asubuhi", "mchana", "jioni", "usiku"], ["saa sita za usiku", "adhuhuri", "alfajiri", "asubuhi", "mchana", "jioni", "usiku"], ["saa sita za usiku", "saa sita za mchana", "alfajiri", "asubuhi", "mchana", "jioni", "usiku"]], [["saa sita za usiku", "saa sita za mchana", "alfajiri", "asubuhi", "mchana", "jioni", "usiku"], ["saa sita za usiku", "adhuhuri", "alfajiri", "asubuhi", "alasiri", "jioni", "usiku"], ["saa sita za usiku", "saa sita za mchana", "alfajiri", "asubuhi", "mchana", "jioni", "usiku"]], ["00:00", "12:00", ["04:00", "07:00"], ["07:00", "12:00"], ["12:00", "16:00"], ["16:00", "19:00"], ["19:00", "04:00"]]];
+export default localeExtra;
 //# sourceMappingURL=sw-CD.js.map

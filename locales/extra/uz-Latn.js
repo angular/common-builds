@@ -7,5 +7,6 @@
  */
 // THIS CODE IS GENERATED - DO NOT MODIFY.
 const u = undefined;
-export default [[["yarim tun", "tush payti", "ertalab", "kunduzi", "kechqurun", "kechasi"], u, u], u, ["00:00", "12:00", ["06:00", "11:00"], ["11:00", "18:00"], ["18:00", "22:00"], ["22:00", "06:00"]]];
+const localeExtra = [[["yarim tun", "tush payti", "ertalab", "kunduzi", "kechqurun", "kechasi"], u, u], u, ["00:00", "12:00", ["06:00", "11:00"], ["11:00", "18:00"], ["18:00", "22:00"], ["22:00", "06:00"]]];
+export default localeExtra;
 //# sourceMappingURL=uz-Latn.js.map

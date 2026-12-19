@@ -7,5 +7,6 @@
  */
 // THIS CODE IS GENERATED - DO NOT MODIFY.
 const u = undefined;
-export default [[["gece", "ö", "sabah", "öğleden önce", "öğleden sonra", "akşamüstü", "akşam", "gece"], ["gece yarısı", "öğle", "sabah", "öğleden önce", "öğleden sonra", "akşamüstü", "akşam", "gece"], u], [["gece yarısı", "öğle", "sabah", "öğleden önce", "öğleden sonra", "akşamüstü", "akşam", "gece"], u, u], ["00:00", "12:00", ["06:00", "11:00"], ["11:00", "12:00"], ["12:00", "18:00"], ["18:00", "19:00"], ["19:00", "21:00"], ["21:00", "06:00"]]];
+const localeExtra = [[["gece", "ö", "sabah", "öğleden önce", "öğleden sonra", "akşamüstü", "akşam", "gece"], ["gece yarısı", "öğle", "sabah", "öğleden önce", "öğleden sonra", "akşamüstü", "akşam", "gece"], u], [["gece yarısı", "öğle", "sabah", "öğleden önce", "öğleden sonra", "akşamüstü", "akşam", "gece"], u, u], ["00:00", "12:00", ["06:00", "11:00"], ["11:00", "12:00"], ["12:00", "18:00"], ["18:00", "19:00"], ["19:00", "21:00"], ["21:00", "06:00"]]];
+export default localeExtra;
 //# sourceMappingURL=tr-CY.js.map

@@ -7,5 +7,6 @@
  */
 // THIS CODE IS GENERATED - DO NOT MODIFY.
 const u = undefined;
-export default [[["éjfél", "dél", "reggel", "de.", "du.", "este", "éjjel", "hajnal"], u, ["éjfél", "dél", "reggel", "délelőtt", "délután", "este", "éjjel", "hajnal"]], u, ["00:00", "12:00", ["06:00", "09:00"], ["09:00", "12:00"], ["12:00", "18:00"], ["18:00", "21:00"], ["21:00", "04:00"], ["04:00", "06:00"]]];
+const localeExtra = [[["éjfél", "dél", "reggel", "de.", "du.", "este", "éjjel", "hajnal"], u, ["éjfél", "dél", "reggel", "délelőtt", "délután", "este", "éjjel", "hajnal"]], u, ["00:00", "12:00", ["06:00", "09:00"], ["09:00", "12:00"], ["12:00", "18:00"], ["18:00", "21:00"], ["21:00", "04:00"], ["04:00", "06:00"]]];
+export default localeExtra;
 //# sourceMappingURL=hu.js.map

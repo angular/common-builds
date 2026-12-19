@@ -7,5 +7,6 @@
  */
 // THIS CODE IS GENERATED - DO NOT MODIFY.
 const u = undefined;
-export default [[["midnight", "midday", "in the morning", "in the afternoon", "in the evening", "at night"], u, u], [["midnight", "midday", "morning", "afternoon", "evening", "night"], u, u], ["00:00", "12:00", ["00:00", "12:00"], ["12:00", "18:00"], ["18:00", "21:00"], ["21:00", "24:00"]]];
+const localeExtra = [[["midnight", "midday", "in the morning", "in the afternoon", "in the evening", "at night"], u, u], [["midnight", "midday", "morning", "afternoon", "evening", "night"], u, u], ["00:00", "12:00", ["00:00", "12:00"], ["12:00", "18:00"], ["18:00", "21:00"], ["21:00", "24:00"]]];
+export default localeExtra;
 //# sourceMappingURL=en-AU.js.map

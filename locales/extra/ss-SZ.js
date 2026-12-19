@@ -7,5 +7,6 @@
  */
 // THIS CODE IS GENERATED - DO NOT MODIFY.
 const u = undefined;
-export default [];
+const localeExtra = [];
+export default localeExtra;
 //# sourceMappingURL=ss-SZ.js.map

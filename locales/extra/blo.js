@@ -7,5 +7,6 @@
  */
 // THIS CODE IS GENERATED - DO NOT MODIFY.
 const u = undefined;
-export default [[["asb", "gjk", "gshk", "gtsh", "gjb", "gjn"], ["asʊbaa", "gajaka", "gɩshilikɔnɔ", "gɩteŋshile", "gɩjibɔŋɔ", "gajanɩ"], u], [["asb", "gjk", "gshk", "gtsh", "gjb", "gjn"], u, ["asʊbaa", "gajaka", "gɩshilikɔnɔ", "gɩteŋshile", "gɩjibɔŋɔ", "gajanɩ"]], [["04:00", "07:00"], ["07:00", "12:00"], ["12:00", "16:00"], ["16:00", "20:00"], ["20:00", "24:00"], ["00:00", "04:00"]]];
+const localeExtra = [[["asb", "gjk", "gshk", "gtsh", "gjb", "gjn"], ["asʊbaa", "gajaka", "gɩshilikɔnɔ", "gɩteŋshile", "gɩjibɔŋɔ", "gajanɩ"], u], [["asb", "gjk", "gshk", "gtsh", "gjb", "gjn"], u, ["asʊbaa", "gajaka", "gɩshilikɔnɔ", "gɩteŋshile", "gɩjibɔŋɔ", "gajanɩ"]], [["04:00", "07:00"], ["07:00", "12:00"], ["12:00", "16:00"], ["16:00", "20:00"], ["20:00", "24:00"], ["00:00", "04:00"]]];
+export default localeExtra;
 //# sourceMappingURL=blo.js.map

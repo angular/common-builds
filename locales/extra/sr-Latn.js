@@ -7,5 +7,6 @@
  */
 // THIS CODE IS GENERATED - DO NOT MODIFY.
 const u = undefined;
-export default [[["ponoć", "podne", "ujutru", "po podne", "uveče", "noću"], u, u], [["ponoć", "podne", "jutro", "popodne", "veče", "noć"], u, u], ["00:00", "12:00", ["06:00", "12:00"], ["12:00", "18:00"], ["18:00", "21:00"], ["21:00", "06:00"]]];
+const localeExtra = [[["ponoć", "podne", "ujutru", "po podne", "uveče", "noću"], u, u], [["ponoć", "podne", "jutro", "popodne", "veče", "noć"], u, u], ["00:00", "12:00", ["06:00", "12:00"], ["12:00", "18:00"], ["18:00", "21:00"], ["21:00", "06:00"]]];
+export default localeExtra;
 //# sourceMappingURL=sr-Latn.js.map

@@ -5,5 +5,5 @@
  * Use of this source code is governed by an MIT-style license that can be
  * found in the LICENSE file at https://angular.dev/license
  */
-declare const _default: string[][][];
-export default _default;
+declare const localeExtra: any[];
+export default localeExtra;

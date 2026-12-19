@@ -12,5 +12,6 @@
 // potential breaking changes. It's worth noting that the locale data for such files is outdated
 // anyway. e.g. the data is missing the directionality, throwing off the indices.
 const u = undefined;
-export default [];
+const locale = [];
+export default locale;
 //# sourceMappingURL=ff-CM.js.map

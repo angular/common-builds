@@ -7,5 +7,6 @@
  */
 // THIS CODE IS GENERATED - DO NOT MODIFY.
 const u = undefined;
-export default [[["miezul nopții", "amiază", "dimineață", "după-amiază", "seară", "noapte"], ["miezul nopții", "amiază", "dimineața", "după-amiaza", "seara", "noaptea"], u], u, ["00:00", "12:00", ["05:00", "12:00"], ["12:00", "18:00"], ["18:00", "22:00"], ["22:00", "05:00"]]];
+const localeExtra = [[["miezul nopții", "amiază", "dimineață", "după-amiază", "seară", "noapte"], ["miezul nopții", "amiază", "dimineața", "după-amiaza", "seara", "noaptea"], u], u, ["00:00", "12:00", ["05:00", "12:00"], ["12:00", "18:00"], ["18:00", "22:00"], ["22:00", "05:00"]]];
+export default localeExtra;
 //# sourceMappingURL=ro-MD.js.map

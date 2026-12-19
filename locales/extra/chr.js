@@ -7,5 +7,6 @@
  */
 // THIS CODE IS GENERATED - DO NOT MODIFY.
 const u = undefined;
-export default [[["Ꭲ", "ᏌᎾᎴ", "ᏒᎯᏱᎢᏗᏢ"], ["ᎢᎦ", "ᏌᎾᎴ", "ᏒᎯᏱᎢᏗᏢ"], u], [["ᎢᎦ", "ᏌᎾᎴ", "ᏒᎯᏱᎢᏗᏢ"], u, u], ["12:00", ["00:00", "12:00"], ["12:00", "24:00"]]];
+const localeExtra = [[["Ꭲ", "ᏌᎾᎴ", "ᏒᎯᏱᎢᏗᏢ"], ["ᎢᎦ", "ᏌᎾᎴ", "ᏒᎯᏱᎢᏗᏢ"], u], [["ᎢᎦ", "ᏌᎾᎴ", "ᏒᎯᏱᎢᏗᏢ"], u, u], ["12:00", ["00:00", "12:00"], ["12:00", "24:00"]]];
+export default localeExtra;
 //# sourceMappingURL=chr.js.map
