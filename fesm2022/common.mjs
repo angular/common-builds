@@ -1,5 +1,5 @@
 /**
- * @license Angular v22.4.0-next.2+sha-1dea90b
+ * @license Angular v22.4.0-next.2+sha-d9a783e
  * (c) 2010-2026 Google LLC. https://angular.dev/
  * License: MIT
  */
@@ -66,7 +66,7 @@ class NavigationAdapterForLocation extends Location {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.4.0-next.2+sha-1dea90b",
+    version: "22.4.0-next.2+sha-d9a783e",
     ngImport: i0,
     type: NavigationAdapterForLocation,
     deps: [],
@@ -74,14 +74,14 @@ class NavigationAdapterForLocation extends Location {
   });
   static ɵprov = i0.ɵɵngDeclareInjectable({
     minVersion: "12.0.0",
-    version: "22.4.0-next.2+sha-1dea90b",
+    version: "22.4.0-next.2+sha-d9a783e",
     ngImport: i0,
     type: NavigationAdapterForLocation
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.4.0-next.2+sha-1dea90b",
+  version: "22.4.0-next.2+sha-d9a783e",
   ngImport: i0,
   type: NavigationAdapterForLocation,
   decorators: [{
@@ -103,7 +103,7 @@ function isPlatformServer(platformId) {
   return platformId === PLATFORM_SERVER_ID;
 }
 
-const VERSION = /* @__PURE__ */new Version('22.4.0-next.2+sha-1dea90b');
+const VERSION = /* @__PURE__ */new Version('22.4.0-next.2+sha-d9a783e');
 
 class ViewportScroller {
   static ɵprov =
@@ -545,7 +545,7 @@ class LCPImageObserver {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.4.0-next.2+sha-1dea90b",
+    version: "22.4.0-next.2+sha-d9a783e",
     ngImport: i0,
     type: LCPImageObserver,
     deps: [],
@@ -553,14 +553,14 @@ class LCPImageObserver {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.4.0-next.2+sha-1dea90b",
+    version: "22.4.0-next.2+sha-d9a783e",
     ngImport: i0,
     type: LCPImageObserver
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.4.0-next.2+sha-1dea90b",
+  version: "22.4.0-next.2+sha-d9a783e",
   ngImport: i0,
   type: LCPImageObserver,
   decorators: [{
@@ -628,7 +628,7 @@ class PreconnectLinkChecker {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.4.0-next.2+sha-1dea90b",
+    version: "22.4.0-next.2+sha-d9a783e",
     ngImport: i0,
     type: PreconnectLinkChecker,
     deps: [],
@@ -636,14 +636,14 @@ class PreconnectLinkChecker {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.4.0-next.2+sha-1dea90b",
+    version: "22.4.0-next.2+sha-d9a783e",
     ngImport: i0,
     type: PreconnectLinkChecker
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.4.0-next.2+sha-1dea90b",
+  version: "22.4.0-next.2+sha-d9a783e",
   ngImport: i0,
   type: PreconnectLinkChecker,
   decorators: [{
@@ -694,7 +694,7 @@ class PreloadLinkCreator {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.4.0-next.2+sha-1dea90b",
+    version: "22.4.0-next.2+sha-d9a783e",
     ngImport: i0,
     type: PreloadLinkCreator,
     deps: [],
@@ -702,14 +702,14 @@ class PreloadLinkCreator {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.4.0-next.2+sha-1dea90b",
+    version: "22.4.0-next.2+sha-d9a783e",
     ngImport: i0,
     type: PreloadLinkCreator
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.4.0-next.2+sha-1dea90b",
+  version: "22.4.0-next.2+sha-d9a783e",
   ngImport: i0,
   type: PreloadLinkCreator,
   decorators: [{
@@ -1035,7 +1035,7 @@ class NgOptimizedImage {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.4.0-next.2+sha-1dea90b",
+    version: "22.4.0-next.2+sha-d9a783e",
     ngImport: i0,
     type: NgOptimizedImage,
     deps: [],
@@ -1043,7 +1043,7 @@ class NgOptimizedImage {
   });
   static ɵdir = i0.ɵɵngDeclareDirective({
     minVersion: "16.1.0",
-    version: "22.4.0-next.2+sha-1dea90b",
+    version: "22.4.0-next.2+sha-d9a783e",
     type: NgOptimizedImage,
     isStandalone: true,
     selector: "img[ngSrc]",
@@ -1083,7 +1083,7 @@ class NgOptimizedImage {
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.4.0-next.2+sha-1dea90b",
+  version: "22.4.0-next.2+sha-d9a783e",
   ngImport: i0,
   type: NgOptimizedImage,
   decorators: [{
@@ -1200,11 +1200,40 @@ function assertNotBase64Image(dir) {
     throw new _RuntimeError(2952, `${imgDirectiveDetails(dir.ngSrc, false)} \`ngSrc\` is a Base64-encoded string ` + `(${ngSrc}). NgOptimizedImage does not support Base64-encoded strings. ` + `To fix this, disable the NgOptimizedImage directive for this element ` + `by removing \`ngSrc\` and using a standard \`src\` attribute instead.`);
   }
 }
+const SOURCE_SIZE_DIMENSION = /(?:\d*\.)?\d+([a-z]+|%)/gi;
+const MEDIA_CONDITION_START = /^(?:not\s+)?\(/i;
 function assertNoComplexSizes(dir) {
-  let sizes = dir.sizes;
-  if (sizes?.match(/((\)|,)\s|^)\d+px/)) {
-    throw new _RuntimeError(2952, `${imgDirectiveDetails(dir.ngSrc, false)} \`sizes\` was set to a string including ` + `pixel values. For automatic \`srcset\` generation, \`sizes\` must only include responsive ` + `values, such as \`sizes="50vw"\` or \`sizes="(min-width: 768px) 50vw, 100vw"\`. ` + `To fix this, modify the \`sizes\` attribute, or provide your own \`ngSrcset\` value directly.`);
+  const sizes = dir.sizes;
+  if (!sizes) {
+    return;
   }
+  const sourceSizes = splitOnTopLevelCommas(sizes);
+  if (sourceSizes.some(sourceSize => MEDIA_CONDITION_START.test(sourceSize.trim()))) {
+    return;
+  }
+  const units = Array.from(sizes.matchAll(SOURCE_SIZE_DIMENSION), match => match[1].toLowerCase());
+  const hasOtherValues = units.some(unit => unit !== 'px' && unit !== '%');
+  if (units.includes('px') && !hasOtherValues) {
+    throw new _RuntimeError(2952, `${imgDirectiveDetails(dir.ngSrc, false)} \`sizes\` was set to a string that only ` + `includes pixel values and has no media conditions. For automatic \`srcset\` ` + `generation, \`sizes\` must describe a responsive image, such as \`sizes="50vw"\` or ` + `\`sizes="(min-width: 768px) 500px, 100vw"\`. ` + `To fix this, remove the \`sizes\` attribute for fixed-size images, include responsive ` + `values or media conditions in \`sizes\`, or provide your own \`ngSrcset\` value directly.`);
+  }
+}
+function splitOnTopLevelCommas(sizes) {
+  const parts = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < sizes.length; i++) {
+    const char = sizes[i];
+    if (char === '(') {
+      depth++;
+    } else if (char === ')' && depth > 0) {
+      depth--;
+    } else if (char === ',' && depth === 0) {
+      parts.push(sizes.slice(start, i));
+      start = i + 1;
+    }
+  }
+  parts.push(sizes.slice(start));
+  return parts;
 }
 function assertValidPlaceholder(dir, imageLoader) {
   assertNoPlaceholderConfigWithoutPlaceholder(dir);
