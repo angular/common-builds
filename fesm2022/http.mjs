@@ -1,12 +1,12 @@
 /**
- * @license Angular v22.3.4+sha-88a6658
+ * @license Angular v22.3.4+sha-2e3c282
  * (c) 2010-2026 Google LLC. https://angular.dev/
  * License: MIT
  */
 
 import { HTTP_ROOT_INTERCEPTOR_FNS, HttpResponse, HttpHeaders, HttpErrorResponse, HttpEventType, HttpClient, HttpParams, HttpRequest } from './_module-chunk.mjs';
 export { FetchBackend, HTTP_INTERCEPTORS, HttpBackend, HttpClientJsonpModule, HttpClientModule, HttpClientXsrfModule, HttpContext, HttpContextToken, HttpFeatureKind, HttpHandler, HttpHeaderResponse, HttpResponseBase, HttpStatusCode, HttpUrlEncodingCodec, HttpXhrBackend, HttpXsrfTokenExtractor, JsonpClientBackend, JsonpInterceptor, provideHttpClient, withFetch, withInterceptors, withInterceptorsFromDi, withJsonpSupport, withNoXsrfProtection, withRequestsMadeViaParent, withXhr, withXsrfConfiguration, HTTP_FETCH_MAX_RESPONSE_SIZE as ɵHTTP_FETCH_MAX_RESPONSE_SIZE, HttpInterceptorHandler as ɵHttpInterceptingHandler, REQUESTS_CONTRIBUTE_TO_STABILITY as ɵREQUESTS_CONTRIBUTE_TO_STABILITY } from './_module-chunk.mjs';
-import { InjectionToken, APP_BOOTSTRAP_LISTENER, ɵperformanceMarkFeature as _performanceMarkFeature, TransferState, inject, ApplicationRef, ɵRuntimeError as _RuntimeError, makeStateKey, ɵtruncateMiddle as _truncateMiddle, ɵformatRuntimeError as _formatRuntimeError, assertInInjectionContext, Injector, signal, ɵResourceImpl as _ResourceImpl, linkedSignal, computed, ɵencapsulateResourceError as _encapsulateResourceError } from '@angular/core';
+import { InjectionToken, APP_BOOTSTRAP_LISTENER, ɵperformanceMarkFeature as _performanceMarkFeature, TransferState, inject, ApplicationRef, ɵRuntimeError as _RuntimeError, makeStateKey, ɵtruncateMiddle as _truncateMiddle, ɵformatRuntimeError as _formatRuntimeError, assertInInjectionContext, Injector, ɵResourceImpl as _ResourceImpl, linkedSignal, computed, signal, ɵencapsulateResourceError as _encapsulateResourceError } from '@angular/core';
 import { of } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import './_xhr-chunk.mjs';
@@ -376,33 +376,76 @@ function makeHttpResourceFn(responseType) {
       assertInInjectionContext(httpResource);
     }
     const injector = options?.injector ?? inject(Injector);
-    const cacheOptions = injector.get(CACHE_OPTIONS, null, {
-      optional: true
-    });
-    const transferState = cacheOptions?.getTransferState(injector) ?? null;
-    const originMap = injector.get(HTTP_TRANSFER_CACHE_ORIGIN_MAP, null, {
-      optional: true
-    });
-    const getInitialStream = req => {
-      if (cacheOptions && transferState && req) {
-        const cachedResponse = cacheOptions.readCache(req, cacheOptions, transferState, originMap);
-        if (cachedResponse) {
-          try {
-            const body = cachedResponse.body;
-            const parsed = options?.parse ? options.parse(body) : body;
-            return signal({
-              value: parsed
-            });
-          } catch (e) {
-            if (typeof ngDevMode === 'undefined' || ngDevMode) {
-              console.warn(`Angular detected an error while parsing the cached response for the httpResource at \`${req.url}\`. ` + `The resource will fall back to its default value and try again asynchronously.`, e);
-            }
-          }
-        }
-      }
-      return undefined;
+    return new HttpResourceImpl(injector, ctx => normalizeRequest(ctx, request, responseType), options?.defaultValue, options?.debugName, options?.parse, options?.equal, createTransferCacheReader(injector));
+  };
+}
+function createTransferCacheReader(injector) {
+  const cacheOptions = injector.get(CACHE_OPTIONS, null, {
+    optional: true
+  });
+  const transferState = cacheOptions?.getTransferState(injector) ?? null;
+  if (!cacheOptions || !transferState) {
+    return undefined;
+  }
+  const originMap = injector.get(HTTP_TRANSFER_CACHE_ORIGIN_MAP, null, {
+    optional: true
+  });
+  return request => cacheOptions.readCache(request, cacheOptions, transferState, originMap);
+}
+function parseCachedResponse(request, response, parse) {
+  if (!response) {
+    return null;
+  }
+  try {
+    return {
+      value: parse ? parse(response.body) : response.body,
+      headers: response.headers,
+      status: response.status
     };
-    return new HttpResourceImpl(injector, ctx => normalizeRequest(ctx, request, responseType), options?.defaultValue, options?.debugName, options?.parse, options?.equal, getInitialStream);
+  } catch (e) {
+    if (typeof ngDevMode === 'undefined' || ngDevMode) {
+      console.warn(`Angular detected an error while parsing the cached response for the httpResource at \`${request.url}\`. ` + `The resource will fall back to its default value and try again asynchronously.`, e);
+    }
+    return null;
+  }
+}
+function createInitialResponseCache(readCachedResponse, parse) {
+  let initial;
+  let initialValue;
+  const release = () => {
+    initial = null;
+    initialValue = undefined;
+  };
+  const get = request => {
+    if (initial === undefined) {
+      const response = request ? parseCachedResponse(request, readCachedResponse(request), parse) : null;
+      if (response) {
+        initial = {
+          request: request,
+          headers: response.headers,
+          status: response.status
+        };
+        initialValue = {
+          value: response.value
+        };
+      } else {
+        release();
+      }
+    } else if (initial !== null && initial.request !== request) {
+      release();
+    }
+    return initial ?? null;
+  };
+  const getStream = request => {
+    const response = get(request);
+    const value = initialValue;
+    initialValue = undefined;
+    return response && value ? signal(value) : undefined;
+  };
+  return {
+    get,
+    getStream,
+    release
   };
 }
 function normalizeRequest(ctx, request, responseType) {
@@ -440,12 +483,14 @@ function normalizeRequest(ctx, request, responseType) {
 }
 class HttpResourceImpl extends _ResourceImpl {
   client;
+  getInitialResponse;
+  releaseInitialResponse;
   _headers = linkedSignal({
     ...(ngDevMode ? {
       debugName: "_headers"
     } : {}),
     source: this.extRequest,
-    computation: () => undefined
+    computation: (extRequest, previous) => this.getInitialResponseFor(extRequest, previous)?.headers
   });
   _progress = linkedSignal({
     ...(ngDevMode ? {
@@ -459,14 +504,15 @@ class HttpResourceImpl extends _ResourceImpl {
       debugName: "_statusCode"
     } : {}),
     source: this.extRequest,
-    computation: () => undefined
+    computation: (extRequest, previous) => this.getInitialResponseFor(extRequest, previous)?.status
   });
   headers = computed(() => this.status() === 'resolved' || this.status() === 'error' ? this._headers() : undefined, ...(ngDevMode ? [{
     debugName: "headers"
   }] : []));
   progress = this._progress.asReadonly();
   statusCode = this._statusCode.asReadonly();
-  constructor(injector, request, defaultValue, debugName, parse, equal, getInitialStream) {
+  constructor(injector, request, defaultValue, debugName, parse, equal, readCachedResponse) {
+    const initialResponse = readCachedResponse ? createInitialResponseCache(readCachedResponse, parse) : undefined;
     super(request, ({
       params: request,
       abortSignal
@@ -480,6 +526,7 @@ class HttpResourceImpl extends _ResourceImpl {
       abortSignal.addEventListener('abort', onAbort, {
         once: true
       });
+      this.releaseInitialResponse?.();
       const stream = signal({
         value: undefined
       }, ...(ngDevMode ? [{
@@ -536,11 +583,24 @@ class HttpResourceImpl extends _ResourceImpl {
         sub.unsubscribe();
       }
       return promise;
-    }, defaultValue, equal, debugName, injector, undefined, getInitialStream);
+    }, defaultValue, equal, debugName, injector, undefined, initialResponse?.getStream);
+    this.getInitialResponse = initialResponse?.get;
+    this.releaseInitialResponse = initialResponse?.release;
     this.client = injector.get(HttpClient);
+  }
+  getInitialResponseFor({
+    request,
+    reload
+  }, previous) {
+    if (previous !== undefined || reload !== 0) {
+      this.releaseInitialResponse?.();
+      return null;
+    }
+    return this.getInitialResponse?.(request) ?? null;
   }
   set(value) {
     super.set(value);
+    this.releaseInitialResponse?.();
     this._headers.set(undefined);
     this._progress.set(undefined);
     this._statusCode.set(undefined);
