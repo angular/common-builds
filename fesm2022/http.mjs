@@ -1,5 +1,5 @@
 /**
- * @license Angular v22.4.0-next.2+sha-d9a783e
+ * @license Angular v22.4.0-next.2+sha-813cd40
  * (c) 2010-2026 Google LLC. https://angular.dev/
  * License: MIT
  */
@@ -51,7 +51,11 @@ function retrieveStateFromCache(req, options, transferState, originMap, storeKey
   }
   if (!storeKey) {
     const requestUrl = typeof ngServerMode !== 'undefined' && ngServerMode && originMap ? mapRequestOriginUrl(req.url, originMap) : req.url;
-    storeKey = makeCacheKey(req, requestUrl);
+    const cacheKey = makeCacheKey(req, requestUrl);
+    if (cacheKey === null) {
+      return null;
+    }
+    storeKey = cacheKey;
   }
   const response = transferState.get(storeKey, null);
   if (!response) {
@@ -101,6 +105,9 @@ function transferCacheInterceptorFn(req, next) {
   });
   const requestUrl = typeof ngServerMode !== 'undefined' && ngServerMode && originMap ? mapRequestOriginUrl(req.url, originMap) : req.url;
   const storeKey = makeCacheKey(req, requestUrl);
+  if (storeKey === null) {
+    return next(req);
+  }
   const cachedResponse = retrieveStateFromCache(req, options, transferState, null, storeKey, true);
   if (cachedResponse) {
     return of(cachedResponse);
@@ -192,8 +199,10 @@ function makeCacheKey(request, mappedRequestUrl) {
   let serializedBody = request.serializeBody();
   if (serializedBody instanceof URLSearchParams) {
     serializedBody = sortAndConcatParams(serializedBody);
-  } else if (typeof serializedBody !== 'string') {
+  } else if (serializedBody === null) {
     serializedBody = '';
+  } else if (typeof serializedBody !== 'string') {
+    return null;
   }
   const key = [method, responseType, mappedRequestUrl, serializedBody, encodedParams].join('\0');
   const hash = generateHash(key);

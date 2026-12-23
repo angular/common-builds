@@ -1,5 +1,5 @@
 /**
- * @license Angular v22.4.0-next.2+sha-d9a783e
+ * @license Angular v22.4.0-next.2+sha-813cd40
  * (c) 2010-2026 Google LLC. https://angular.dev/
  * License: MIT
  */
@@ -2771,6 +2771,7 @@ interface HttpTransferCacheOptions {
     /**
      * Enables caching for `POST` requests. By default, only `GET`, `QUERY` and `HEAD` requests are cached.
      * This option can be enabled if `POST` requests are used to retrieve data (for example using `GraphQL`).
+     * Requests with `ArrayBuffer`, `Blob` or `FormData` bodies are never cached.
      */
     includePostRequests?: boolean;
     /**
