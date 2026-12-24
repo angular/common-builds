@@ -1,5 +1,5 @@
 /**
- * @license Angular v22.4.0-next.2+sha-00b33b9
+ * @license Angular v22.4.0-next.2+sha-70ea353
  * (c) 2010-2026 Google LLC. https://angular.dev/
  * License: MIT
  */
@@ -18,6 +18,8 @@ const HEADERS = 'h';
 const STATUS = 's';
 const STATUS_TEXT = 'st';
 const REQ_URL = 'u';
+const RESPONSE_URL = 'ru';
+const REDIRECTED = 'rd';
 const RESPONSE_TYPE = 'rt';
 const CACHE_OPTIONS = new InjectionToken(typeof ngDevMode !== 'undefined' && ngDevMode ? 'HTTP_TRANSFER_STATE_CACHE_OPTIONS' : '');
 const ALLOWED_METHODS = ['GET', 'HEAD', 'QUERY'];
@@ -67,7 +69,9 @@ function retrieveStateFromCache(req, options, transferState, originMap, storeKey
     [HEADERS]: httpHeaders,
     [STATUS]: status,
     [STATUS_TEXT]: statusText,
-    [REQ_URL]: url
+    [REQ_URL]: requestUrl,
+    [RESPONSE_URL]: responseUrl,
+    [REDIRECTED]: redirected
   } = response;
   let body = undecodedBody;
   switch (responseType) {
@@ -91,7 +95,8 @@ function retrieveStateFromCache(req, options, transferState, originMap, storeKey
     headers,
     status,
     statusText,
-    url
+    url: responseUrl ?? requestUrl,
+    redirected
   });
 }
 function transferCacheInterceptorFn(req, next) {
@@ -120,7 +125,9 @@ function transferCacheInterceptorFn(req, next) {
           headers,
           body,
           status,
-          statusText
+          statusText,
+          url,
+          redirected
         } = event;
         if (!options.includeNonCacheableRequests && (hasUncacheableCacheControl(headers) || hasSetCookieHeader(headers))) {
           return;
@@ -130,12 +137,19 @@ function transferCacheInterceptorFn(req, next) {
           responseType
         } = req;
         const headersToInclude = getHeadersToInclude(options, requestOptions);
+        const responseUrl = url !== null && originMap ? mapRequestOriginUrl(url, originMap) : url;
         transferState.set(storeKey, {
           [BODY]: responseType === 'arraybuffer' || responseType === 'blob' ? toBase64(body) : body,
           [HEADERS]: getFilteredHeaders(headers, headersToInclude),
           [STATUS]: status,
           [STATUS_TEXT]: statusText,
           [REQ_URL]: requestUrl,
+          ...(responseUrl !== null && responseUrl !== requestUrl ? {
+            [RESPONSE_URL]: responseUrl
+          } : {}),
+          ...(redirected === true ? {
+            [REDIRECTED]: true
+          } : {}),
           [RESPONSE_TYPE]: responseType
         });
       }
