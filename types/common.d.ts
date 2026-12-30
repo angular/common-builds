@@ -1,5 +1,5 @@
 /**
- * @license Angular v22.4.0-next.2+sha-219dac6
+ * @license Angular v22.4.0-next.2+sha-cc84d0d
  * (c) 2010-2026 Google LLC. https://angular.dev/
  * License: MIT
  */
@@ -342,12 +342,12 @@ declare enum FormatWidth {
     Medium = 1,
     /**
      * For `en-US`, `'MMMM d, y, h:mm:ss a z'`
-     * (Example: `June 15, 2015 at 9:03:01 AM GMT+1`)
+     * (Example: `June 15, 2015, 9:03:01 AM GMT+1`)
      */
     Long = 2,
     /**
      * For `en-US`, `'EEEE, MMMM d, y, h:mm:ss a zzzz'`
-     * (Example: `Monday, June 15, 2015 at 9:03:01 AM GMT+01:00`)
+     * (Example: `Monday, June 15, 2015, 9:03:01 AM GMT+01:00`)
      */
     Full = 3
 }
@@ -484,7 +484,7 @@ declare function getLocaleId(locale: string): string;
  *
  * @deprecated 18.0
  * Angular recommends relying on the `Intl` API for i18n.
- * Use `Intl.DateTimeFormat` for date formating instead.
+ * Use `Intl.DateTimeFormat` for date formatting instead.
  */
 declare function getLocaleDayPeriods(locale: string, formStyle: FormStyle, width: TranslationWidth): Readonly<[string, string]>;
 /**
@@ -501,7 +501,7 @@ declare function getLocaleDayPeriods(locale: string, formStyle: FormStyle, width
  *
  * @deprecated 18.0
  * Angular recommends relying on the `Intl` API for i18n.
- * Use `Intl.DateTimeFormat` for date formating instead.
+ * Use `Intl.DateTimeFormat` for date formatting instead.
  */
 declare function getLocaleDayNames(locale: string, formStyle: FormStyle, width: TranslationWidth): ReadonlyArray<string>;
 /**
@@ -518,7 +518,7 @@ declare function getLocaleDayNames(locale: string, formStyle: FormStyle, width: 
  *
  * @deprecated 18.0
  * Angular recommends relying on the `Intl` API for i18n.
- * Use `Intl.DateTimeFormat` for date formating instead.
+ * Use `Intl.DateTimeFormat` for date formatting instead.
  */
 declare function getLocaleMonthNames(locale: string, formStyle: FormStyle, width: TranslationWidth): ReadonlyArray<string>;
 /**
@@ -527,14 +527,14 @@ declare function getLocaleMonthNames(locale: string, formStyle: FormStyle, width
  * @param width The required character width.
 
  * @returns An array of localized era strings.
- * For example, `[AD, BC]` for `en-US`.
+ * For example, `[BC, AD]` for `en-US`.
  * @see [Internationalization (i18n) Guide](guide/i18n)
  *
  * @publicApi
  *
  * @deprecated 18.0
  * Angular recommends relying on the `Intl` API for i18n.
- * Use `Intl.DateTimeFormat` for date formating instead.
+ * Use `Intl.DateTimeFormat` for date formatting instead.
  */
 declare function getLocaleEraNames(locale: string, width: TranslationWidth): Readonly<[string, string]>;
 /**
@@ -584,7 +584,7 @@ declare function getLocaleWeekEndRange(locale: string): [WeekDay, WeekDay];
  *
  * @deprecated 18.0
  * Angular recommends relying on the `Intl` API for i18n.
- * Use `Intl.DateTimeFormat` for date formating instead.
+ * Use `Intl.DateTimeFormat` for date formatting instead.
  */
 declare function getLocaleDateFormat(locale: string, width: FormatWidth): string;
 /**
@@ -599,7 +599,7 @@ declare function getLocaleDateFormat(locale: string, width: FormatWidth): string
  * @publicApi
  * @deprecated 18.0
  * Angular recommends relying on the `Intl` API for i18n.
- * Use `Intl.DateTimeFormat` for date formating instead.
+ * Use `Intl.DateTimeFormat` for date formatting instead.
  */
 declare function getLocaleTimeFormat(locale: string, width: FormatWidth): string;
 /**
@@ -615,7 +615,7 @@ declare function getLocaleTimeFormat(locale: string, width: FormatWidth): string
  *
  * @deprecated 18.0
  * Angular recommends relying on the `Intl` API for i18n.
- * Use `Intl.DateTimeFormat` for date formating instead.
+ * Use `Intl.DateTimeFormat` for date formatting instead.
  */
 declare function getLocaleDateTimeFormat(locale: string, width: FormatWidth): string;
 /**
@@ -740,7 +740,7 @@ declare const getLocalePluralCase: (locale: string) => (value: number) => Plural
  *
  * @param locale A locale code for the locale format rules to use.
  * @returns The rules for the locale, a single time value or array of *from-time, to-time*,
- * or null if no periods are available.
+ * or an empty array if no periods are available.
  *
  * @see {@link getLocaleExtraDayPeriods}
  * @see [Internationalization (i18n) Guide](guide/i18n)
@@ -804,8 +804,8 @@ type Time = {
 /**
  * Retrieves the currency symbol for a given currency code.
  *
- * For example, for the default `en-US` locale, the code `USD` can
- * be represented by the narrow symbol `$` or the wide symbol `US$`.
+ * For example, for the default `en-US` locale, the code `AUD` can
+ * be represented by the narrow symbol `$` or the wide symbol `A$`.
  *
  * @param code The currency code.
  * @param format The format, `wide` or `narrow`.
@@ -1203,6 +1203,10 @@ declare class NgOptimizedImage implements OnInit, OnChanges {
      * instance that might be already destroyed).
      */
     private _renderedSrc;
+    /** Removes the listeners that wait for the image to load in order to remove the placeholder. */
+    private removePlaceholderListeners?;
+    /** Placeholder that was set when there was no image to wait for, it's kept for the next image. */
+    private pendingPlaceholder?;
     /**
      * Name of the source image.
      * Image name will be processed by the image loader and the final URL will be applied as the `src`
