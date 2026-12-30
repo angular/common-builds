@@ -1,5 +1,5 @@
 /**
- * @license Angular v22.3.4+sha-e1f28fe
+ * @license Angular v22.3.4+sha-16b2e06
  * (c) 2010-2026 Google LLC. https://angular.dev/
  * License: MIT
  */
@@ -270,6 +270,7 @@ function withHttpTransferCache(cacheOptions) {
   }];
 }
 function appendMissingHeadersDetection(url, headers, headersToInclude) {
+  const includedHeaders = new Set(headersToInclude.map(name => name.toLowerCase()));
   const warningProduced = new Set();
   return new Proxy(headers, {
     get(target, prop) {
@@ -280,7 +281,7 @@ function appendMissingHeadersDetection(url, headers, headersToInclude) {
       }
       return headerName => {
         const key = (prop + ':' + headerName).toLowerCase();
-        if (!headersToInclude.includes(headerName) && !warningProduced.has(key)) {
+        if (!includedHeaders.has(headerName.toLowerCase()) && !warningProduced.has(key)) {
           warningProduced.add(key);
           const truncatedUrl = _truncateMiddle(url);
           console.warn(_formatRuntimeError(-2802, `Angular detected that the \`${headerName}\` header is accessed, but the value of the header ` + `was not transferred from the server to the client by the HttpTransferCache. ` + `To include the value of the \`${headerName}\` header for the \`${truncatedUrl}\` request, ` + `use the \`includeHeaders\` list. The \`includeHeaders\` can be defined either ` + `on a request level by adding the \`transferCache\` parameter, or on an application ` + `level by adding the \`httpCacheTransfer.includeHeaders\` argument to the ` + `\`provideClientHydration()\` call. `));

@@ -1,5 +1,5 @@
 /**
- * @license Angular v22.3.4+sha-e1f28fe
+ * @license Angular v22.3.4+sha-16b2e06
  * (c) 2010-2026 Google LLC. https://angular.dev/
  * License: MIT
  */
@@ -66,7 +66,7 @@ class NavigationAdapterForLocation extends Location {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.4+sha-e1f28fe",
+    version: "22.3.4+sha-16b2e06",
     ngImport: i0,
     type: NavigationAdapterForLocation,
     deps: [],
@@ -74,14 +74,14 @@ class NavigationAdapterForLocation extends Location {
   });
   static ɵprov = i0.ɵɵngDeclareInjectable({
     minVersion: "12.0.0",
-    version: "22.3.4+sha-e1f28fe",
+    version: "22.3.4+sha-16b2e06",
     ngImport: i0,
     type: NavigationAdapterForLocation
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.4+sha-e1f28fe",
+  version: "22.3.4+sha-16b2e06",
   ngImport: i0,
   type: NavigationAdapterForLocation,
   decorators: [{
@@ -103,7 +103,7 @@ function isPlatformServer(platformId) {
   return platformId === PLATFORM_SERVER_ID;
 }
 
-const VERSION = /* @__PURE__ */new Version('22.3.4+sha-e1f28fe');
+const VERSION = /* @__PURE__ */new Version('22.3.4+sha-16b2e06');
 
 class ViewportScroller {
   static ɵprov =
@@ -545,7 +545,7 @@ class LCPImageObserver {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.4+sha-e1f28fe",
+    version: "22.3.4+sha-16b2e06",
     ngImport: i0,
     type: LCPImageObserver,
     deps: [],
@@ -553,14 +553,14 @@ class LCPImageObserver {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.3.4+sha-e1f28fe",
+    version: "22.3.4+sha-16b2e06",
     ngImport: i0,
     type: LCPImageObserver
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.4+sha-e1f28fe",
+  version: "22.3.4+sha-16b2e06",
   ngImport: i0,
   type: LCPImageObserver,
   decorators: [{
@@ -628,7 +628,7 @@ class PreconnectLinkChecker {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.4+sha-e1f28fe",
+    version: "22.3.4+sha-16b2e06",
     ngImport: i0,
     type: PreconnectLinkChecker,
     deps: [],
@@ -636,14 +636,14 @@ class PreconnectLinkChecker {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.3.4+sha-e1f28fe",
+    version: "22.3.4+sha-16b2e06",
     ngImport: i0,
     type: PreconnectLinkChecker
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.4+sha-e1f28fe",
+  version: "22.3.4+sha-16b2e06",
   ngImport: i0,
   type: PreconnectLinkChecker,
   decorators: [{
@@ -694,7 +694,7 @@ class PreloadLinkCreator {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.4+sha-e1f28fe",
+    version: "22.3.4+sha-16b2e06",
     ngImport: i0,
     type: PreloadLinkCreator,
     deps: [],
@@ -702,14 +702,14 @@ class PreloadLinkCreator {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.3.4+sha-e1f28fe",
+    version: "22.3.4+sha-16b2e06",
     ngImport: i0,
     type: PreloadLinkCreator
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.4+sha-e1f28fe",
+  version: "22.3.4+sha-16b2e06",
   ngImport: i0,
   type: PreloadLinkCreator,
   decorators: [{
@@ -749,6 +749,8 @@ class NgOptimizedImage {
   destroyRef = inject(DestroyRef);
   lcpObserver;
   _renderedSrc = null;
+  removePlaceholderListeners;
+  pendingPlaceholder;
   ngSrc;
   ngSrcset;
   sizes;
@@ -821,7 +823,11 @@ class NgOptimizedImage {
       }
     }
     if (this.placeholder) {
-      this.removePlaceholderOnLoad(this.imgElement);
+      if (isImageLoaded(this.imgElement)) {
+        this.placeholder = false;
+      } else {
+        this.removePlaceholderOnLoad(this.imgElement);
+      }
     }
     this.setHostAttributes();
   }
@@ -868,9 +874,11 @@ class NgOptimizedImage {
     if (ngDevMode) {
       assertNoPostInitInputChange(this, changes, ['ngSrcset', 'width', 'height', 'priority', 'fill', 'loading', 'sizes', 'loaderParams', 'disableOptimizedSrcset']);
     }
+    let isNewImage = false;
     if (changes['ngSrc'] && !changes['ngSrc'].isFirstChange()) {
       const oldSrc = this._renderedSrc;
       this.updateSrcAndSrcset(true);
+      isNewImage = oldSrc !== this._renderedSrc;
       if (ngDevMode) {
         const newSrc = this._renderedSrc;
         if (oldSrc && newSrc && oldSrc !== newSrc) {
@@ -879,6 +887,19 @@ class NgOptimizedImage {
             this.lcpObserver.updateImage(oldSrc, newSrc);
           });
         }
+      }
+    }
+    if (changes['placeholder'] && !changes['placeholder'].isFirstChange()) {
+      this.removePlaceholderListeners?.();
+      this.pendingPlaceholder = this.placeholder;
+    }
+    if (this.pendingPlaceholder) {
+      if (isNewImage || !this.imgElement.complete) {
+        this.placeholder = this.pendingPlaceholder;
+        this.pendingPlaceholder = undefined;
+        this.removePlaceholderOnLoad(this.imgElement);
+      } else {
+        this.placeholder = false;
       }
     }
     if (ngDevMode && changes['placeholder']?.currentValue && typeof ngServerMode !== 'undefined' && !ngServerMode) {
@@ -1015,27 +1036,29 @@ class NgOptimizedImage {
     return Boolean(placeholderConfig.blur);
   }
   removePlaceholderOnLoad(img) {
-    const callback = () => {
-      const changeDetectorRef = this.injector.get(ChangeDetectorRef);
+    const removeListeners = () => {
       removeLoadListenerFn();
       removeErrorListenerFn();
+      unregisterOnDestroyFn();
+      this.removePlaceholderListeners = undefined;
+    };
+    const callback = () => {
+      const changeDetectorRef = this.injector.get(ChangeDetectorRef);
+      removeListeners();
       this.placeholder = false;
       changeDetectorRef.markForCheck();
     };
     const removeLoadListenerFn = this.renderer.listen(img, 'load', callback);
     const removeErrorListenerFn = this.renderer.listen(img, 'error', callback);
-    this.destroyRef.onDestroy(() => {
-      removeLoadListenerFn();
-      removeErrorListenerFn();
-    });
-    callOnLoadIfImageIsLoaded(img, callback);
+    const unregisterOnDestroyFn = this.destroyRef.onDestroy(removeListeners);
+    this.removePlaceholderListeners = removeListeners;
   }
   setHostAttribute(name, value) {
     this.renderer.setAttribute(this.imgElement, name, value);
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.3.4+sha-e1f28fe",
+    version: "22.3.4+sha-16b2e06",
     ngImport: i0,
     type: NgOptimizedImage,
     deps: [],
@@ -1043,7 +1066,7 @@ class NgOptimizedImage {
   });
   static ɵdir = i0.ɵɵngDeclareDirective({
     minVersion: "16.1.0",
-    version: "22.3.4+sha-e1f28fe",
+    version: "22.3.4+sha-16b2e06",
     type: NgOptimizedImage,
     isStandalone: true,
     selector: "img[ngSrc]",
@@ -1083,7 +1106,7 @@ class NgOptimizedImage {
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.3.4+sha-e1f28fe",
+  version: "22.3.4+sha-16b2e06",
   ngImport: i0,
   type: NgOptimizedImage,
   decorators: [{
