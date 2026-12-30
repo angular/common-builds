@@ -1,5 +1,5 @@
 /**
- * @license Angular v22.4.0-next.2+sha-addb86f
+ * @license Angular v22.4.0-next.2+sha-219dac6
  * (c) 2010-2026 Google LLC. https://angular.dev/
  * License: MIT
  */
@@ -66,7 +66,7 @@ class NavigationAdapterForLocation extends Location {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.4.0-next.2+sha-addb86f",
+    version: "22.4.0-next.2+sha-219dac6",
     ngImport: i0,
     type: NavigationAdapterForLocation,
     deps: [],
@@ -74,14 +74,14 @@ class NavigationAdapterForLocation extends Location {
   });
   static ɵprov = i0.ɵɵngDeclareInjectable({
     minVersion: "12.0.0",
-    version: "22.4.0-next.2+sha-addb86f",
+    version: "22.4.0-next.2+sha-219dac6",
     ngImport: i0,
     type: NavigationAdapterForLocation
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.4.0-next.2+sha-addb86f",
+  version: "22.4.0-next.2+sha-219dac6",
   ngImport: i0,
   type: NavigationAdapterForLocation,
   decorators: [{
@@ -103,7 +103,7 @@ function isPlatformServer(platformId) {
   return platformId === PLATFORM_SERVER_ID;
 }
 
-const VERSION = /* @__PURE__ */new Version('22.4.0-next.2+sha-addb86f');
+const VERSION = /* @__PURE__ */new Version('22.4.0-next.2+sha-219dac6');
 
 class ViewportScroller {
   static ɵprov =
@@ -173,17 +173,21 @@ function findAnchorFromDocument(document, target) {
     return documentResult;
   }
   if (typeof document.createTreeWalker === 'function' && document.body && typeof document.body.attachShadow === 'function') {
-    const treeWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
-    let currentNode = treeWalker.currentNode;
-    while (currentNode) {
-      const shadowRoot = currentNode.shadowRoot;
-      if (shadowRoot) {
-        const result = shadowRoot.getElementById(target) || shadowRoot.querySelector(`[name="${CSS.escape(target)}"]`);
-        if (result) {
-          return result;
+    const roots = [document.body];
+    for (const root of roots) {
+      const treeWalker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+      let currentNode = root === document.body ? root : treeWalker.nextNode();
+      while (currentNode) {
+        const shadowRoot = currentNode.shadowRoot;
+        if (shadowRoot) {
+          const result = shadowRoot.getElementById(target) || shadowRoot.querySelector(`[name="${CSS.escape(target)}"]`);
+          if (result) {
+            return result;
+          }
+          roots.push(shadowRoot);
         }
+        currentNode = treeWalker.nextNode();
       }
-      currentNode = treeWalker.nextNode();
     }
   }
   return null;
@@ -373,8 +377,8 @@ function createImgixUrl(path, config) {
     params.push(`q=${PLACEHOLDER_QUALITY}`);
   }
   if (config.loaderParams?.['transform']) {
-    const transform = normalizeLoaderTransform(config.loaderParams['transform'], '=').split(',');
-    params.push(...transform);
+    const transform = normalizeLoaderTransform(config.loaderParams['transform'], '=');
+    params.push(...transform.split(/,(?=[^,=]+=)/));
   }
   const url = new URL(`${path}/${config.src}`);
   url.search = params.join('&');
@@ -545,7 +549,7 @@ class LCPImageObserver {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.4.0-next.2+sha-addb86f",
+    version: "22.4.0-next.2+sha-219dac6",
     ngImport: i0,
     type: LCPImageObserver,
     deps: [],
@@ -553,14 +557,14 @@ class LCPImageObserver {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.4.0-next.2+sha-addb86f",
+    version: "22.4.0-next.2+sha-219dac6",
     ngImport: i0,
     type: LCPImageObserver
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.4.0-next.2+sha-addb86f",
+  version: "22.4.0-next.2+sha-219dac6",
   ngImport: i0,
   type: LCPImageObserver,
   decorators: [{
@@ -628,7 +632,7 @@ class PreconnectLinkChecker {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.4.0-next.2+sha-addb86f",
+    version: "22.4.0-next.2+sha-219dac6",
     ngImport: i0,
     type: PreconnectLinkChecker,
     deps: [],
@@ -636,14 +640,14 @@ class PreconnectLinkChecker {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.4.0-next.2+sha-addb86f",
+    version: "22.4.0-next.2+sha-219dac6",
     ngImport: i0,
     type: PreconnectLinkChecker
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.4.0-next.2+sha-addb86f",
+  version: "22.4.0-next.2+sha-219dac6",
   ngImport: i0,
   type: PreconnectLinkChecker,
   decorators: [{
@@ -694,7 +698,7 @@ class PreloadLinkCreator {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.4.0-next.2+sha-addb86f",
+    version: "22.4.0-next.2+sha-219dac6",
     ngImport: i0,
     type: PreloadLinkCreator,
     deps: [],
@@ -702,14 +706,14 @@ class PreloadLinkCreator {
   });
   static ɵprov = i0.ɵɵngDeclareService({
     minVersion: "22.0.0",
-    version: "22.4.0-next.2+sha-addb86f",
+    version: "22.4.0-next.2+sha-219dac6",
     ngImport: i0,
     type: PreloadLinkCreator
   });
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.4.0-next.2+sha-addb86f",
+  version: "22.4.0-next.2+sha-219dac6",
   ngImport: i0,
   type: PreloadLinkCreator,
   decorators: [{
@@ -1035,7 +1039,7 @@ class NgOptimizedImage {
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
-    version: "22.4.0-next.2+sha-addb86f",
+    version: "22.4.0-next.2+sha-219dac6",
     ngImport: i0,
     type: NgOptimizedImage,
     deps: [],
@@ -1043,7 +1047,7 @@ class NgOptimizedImage {
   });
   static ɵdir = i0.ɵɵngDeclareDirective({
     minVersion: "16.1.0",
-    version: "22.4.0-next.2+sha-addb86f",
+    version: "22.4.0-next.2+sha-219dac6",
     type: NgOptimizedImage,
     isStandalone: true,
     selector: "img[ngSrc]",
@@ -1083,7 +1087,7 @@ class NgOptimizedImage {
 }
 i0.ɵɵngDeclareClassMetadata({
   minVersion: "12.0.0",
-  version: "22.4.0-next.2+sha-addb86f",
+  version: "22.4.0-next.2+sha-219dac6",
   ngImport: i0,
   type: NgOptimizedImage,
   decorators: [{
